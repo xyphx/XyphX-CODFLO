@@ -133,17 +133,29 @@ public static class ErrorFormatter
         }
 
         // Map known authentication errors
-        if (clean.Contains("Invalid API Key", StringComparison.OrdinalIgnoreCase) || clean.Contains("NotFound", StringComparison.OrdinalIgnoreCase))
+        if (clean.Contains("Invalid API Key or Security PIN", StringComparison.OrdinalIgnoreCase) ||
+            clean.Contains("Invalid API Key or PIN", StringComparison.OrdinalIgnoreCase))
         {
-            return "Invalid API Key. Please verify your key in the console.";
+            return "Invalid API Key or Security PIN. Please check your credentials.";
         }
-        
-        if (clean.Contains("Invalid PIN", StringComparison.OrdinalIgnoreCase) || 
+
+        if (clean.Contains("Invalid Security PIN", StringComparison.OrdinalIgnoreCase) ||
+            clean.Contains("Invalid PIN", StringComparison.OrdinalIgnoreCase) || 
             clean.Contains("Invalid Password", StringComparison.OrdinalIgnoreCase) || 
             clean.Contains("PIN is incorrect", StringComparison.OrdinalIgnoreCase) ||
             clean.Contains("PIN", StringComparison.OrdinalIgnoreCase))
         {
             return "Invalid Security PIN. Please enter your 6-digit PIN.";
+        }
+
+        if (clean.Contains("Invalid API Key", StringComparison.OrdinalIgnoreCase) || clean.Contains("NotFound", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Invalid API Key. Please verify your key in the console.";
+        }
+
+        if (clean.Contains("Unavailable", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Authentication service is currently unavailable. Please try again shortly.";
         }
 
         if (clean.Contains("Unauthenticated", StringComparison.OrdinalIgnoreCase) || 
